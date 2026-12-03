@@ -9,7 +9,7 @@ import {
   MessageSquarePlus,
   Send,
   Settings,
-  Sparkles,
+  ArrowUpRight,
   Upload,
   X,
 } from 'lucide-react';
@@ -660,10 +660,10 @@ export default function Home() {
   };
 
   const suggestedQuestions = [
-    'Which property types and regions led fundraising in Class 18?',
-    'Compare core, core plus, value-add, and opportunistic strategies by risk and return.',
-    'What do the Graybar syndications and the Empire State Building illustrate about syndication?',
-    'Walk me through who gets paid first in the capital structure examples from class.',
+    { label: 'Fundraising', question: 'Which property types and regions led fundraising in Class 18?' },
+    { label: 'Investment strategy', question: 'Compare core, core plus, value-add, and opportunistic strategies by risk and return.' },
+    { label: 'Syndication', question: 'What do the Graybar syndications and the Empire State Building illustrate about syndication?' },
+    { label: 'Capital structure', question: 'Walk me through who gets paid first in the capital structure examples from class.' },
   ];
 
   const searchScope = scopeLabel(selectedDocIds, documents.map((d) => d.id), documentsLoaded);
@@ -726,7 +726,7 @@ export default function Home() {
     <PasswordGate>
       <div className="flex flex-col h-screen">
         {diagnostics && !diagnostics.ok && <SetupDiagnostics result={diagnostics} />}
-        <div className="flex flex-1 min-h-0 bg-slate-50">
+        <div className="flex flex-1 min-h-0 bg-[#f7f5ef]">
         {/* Error Banner */}
         {error && (
           <div className="fixed top-0 left-0 right-0 z-50 bg-red-500 text-white px-4 py-2 text-center text-sm">
@@ -748,20 +748,20 @@ export default function Home() {
 
         {/* Sidebar */}
         <aside
-          className="bg-white border-r border-slate-200 flex flex-col overflow-hidden flex-shrink-0 relative"
+          className="bg-slate-100 border-r border-slate-200 flex flex-col overflow-hidden flex-shrink-0 relative"
           style={{
             width: sidebarOpen ? `${sidebarWidth}px` : '0px',
             transition: isResizing ? 'none' : 'width 0.3s'
           }}
         >
-          <div className="p-4 border-b border-slate-200">
+          <div className="bg-slate-900 p-4 text-slate-100">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-slate-800">Documents</h2>
+              <h2 className="font-semibold text-white">Documents</h2>
               <button
                 onClick={() => setSidebarOpen(false)}
-                className="p-1 hover:bg-slate-100 rounded lg:hidden"
+                className="p-1 hover:bg-slate-700 rounded lg:hidden"
               >
-                <X className="w-4 h-4 text-slate-500" />
+                <X className="w-4 h-4 text-slate-300" />
               </button>
             </div>
 
@@ -769,12 +769,12 @@ export default function Home() {
             <div
               {...getRootProps()}
               className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors
-                ${isDragActive ? 'border-columbia-500 bg-columbia-50' : 'border-slate-300 hover:border-columbia-400 hover:bg-slate-50'}
+                ${isDragActive ? 'border-teal-300 bg-teal-900' : 'border-slate-500 hover:border-teal-300 hover:bg-slate-800'}
                 ${uploadsOff ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               <input {...getInputProps()} />
               <Upload className="w-6 h-6 mx-auto mb-2 text-slate-400" />
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-100">
                 {isDragActive ? 'Drop files here' : 'Drag & drop files'}
               </p>
               <p className="text-xs text-slate-400 mt-1">PDF, DOCX, PPTX, TXT, MD, CSV</p>
@@ -792,7 +792,7 @@ export default function Home() {
             <button
               onClick={() => folderInputRef.current?.click()}
               disabled={uploadsOff}
-              className="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg transition-colors disabled:opacity-50"
+              className="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 rounded-lg transition-colors disabled:opacity-50"
             >
               <FolderUp className="w-4 h-4" />
               Upload Folder
@@ -802,10 +802,10 @@ export default function Home() {
               <p
                 className={`mt-2 text-sm ${
                   uploadStatus.startsWith('✓')
-                    ? 'text-green-600'
+                    ? 'text-teal-300'
                     : uploadStatus.startsWith('✗')
-                    ? 'text-red-600'
-                    : 'text-slate-600'
+                    ? 'text-red-300'
+                    : 'text-slate-200'
                 }`}
               >
                 {uploadStatus}
@@ -842,12 +842,12 @@ export default function Home() {
           {sidebarOpen && (
             <div
               onMouseDown={handleMouseDown}
-              className="absolute top-0 right-0 w-1 h-full cursor-col-resize hover:bg-columbia-400 transition-colors group"
+              className="absolute top-0 right-0 w-1 h-full cursor-col-resize hover:bg-teal-400 transition-colors group"
               style={{
                 backgroundColor: isResizing ? '#93c5fd' : 'transparent'
               }}
             >
-              <div className="absolute top-0 right-0 w-1 h-full group-hover:w-1 group-hover:bg-columbia-500" />
+              <div className="absolute top-0 right-0 w-1 h-full group-hover:w-1 group-hover:bg-teal-500" />
             </div>
           )}
         </aside>
@@ -864,7 +864,7 @@ export default function Home() {
               <Menu className="w-5 h-5 text-slate-600" />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl font-semibold text-slate-800">MBA Copilot</h1>
+              <h1 className="text-base font-semibold text-slate-900">Real Estate Finance</h1>
               <div className="flex items-center gap-3">
                 <p className="text-sm text-slate-500 hidden sm:block">
                   Searching {searchScope}
@@ -918,22 +918,28 @@ export default function Home() {
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             {messages.length === 0 ? (
-              <div className="max-w-2xl mx-auto text-center py-8 sm:py-12">
-                <Sparkles className="w-12 h-12 mx-auto mb-4 text-columbia-500" />
-                <h2 className="text-2xl font-semibold text-slate-800 mb-2">
-                  Real Estate Finance Copilot
-                </h2>
-                <p className="text-slate-600 mb-8">
-                  Ask a question about your uploaded lecture slides or choose a prompt to get started.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {suggestedQuestions.map((q, i) => (
+              <div className="mx-auto max-w-3xl space-y-5 py-4 sm:py-10">
+                <section className="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-teal-900 px-6 py-9 text-white sm:px-10 sm:py-12">
+                  <h2 className="max-w-lg font-serif text-4xl tracking-tight sm:text-5xl">
+                    Real Estate Finance Copilot
+                  </h2>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-200 sm:text-base">
+                    Ask about your lecture slides or choose a study question below.
+                  </p>
+                </section>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {suggestedQuestions.map(({ label, question }) => (
                     <button
-                      key={i}
-                      onClick={() => setInput(q)}
-                      className="p-3 text-left text-sm text-slate-600 bg-white border border-slate-200 rounded-lg hover:border-columbia-400 hover:bg-columbia-50 transition-colors"
+                      key={label}
+                      type="button"
+                      onClick={() => setInput(question)}
+                      className="group rounded-2xl border border-teal-900/10 bg-white p-4 text-left shadow-sm transition-colors hover:border-teal-600 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 sm:p-5"
                     >
-                      {q}
+                      <span className="flex items-center justify-between gap-2 text-sm font-semibold text-teal-800">
+                        {label}
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
+                      </span>
+                      <span className="mt-2 block text-sm leading-relaxed text-slate-700">{question}</span>
                     </button>
                   ))}
                 </div>
@@ -948,7 +954,7 @@ export default function Home() {
                     <div
                       className={`max-w-[90%] sm:max-w-[85%] ${
                         msg.role === 'user'
-                          ? 'bg-columbia-600 text-white'
+                          ? 'bg-teal-600 text-white'
                           : 'bg-white border border-slate-200'
                       } rounded-2xl px-4 py-3 shadow-sm`}
                     >
@@ -963,14 +969,14 @@ export default function Home() {
                         <div className="mt-4 pt-4 border-t border-slate-200">
                           <button
                             onClick={() => toggleSources(i)}
-                            className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wide hover:text-columbia-600 transition-colors w-full"
+                            className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wide hover:text-teal-600 transition-colors w-full"
                           >
                             {expandedSources.has(i) ? (
-                              <ChevronDown className="w-4 h-4 text-columbia-500" />
+                              <ChevronDown className="w-4 h-4 text-teal-500" />
                             ) : (
-                              <ChevronRight className="w-4 h-4 text-columbia-500" />
+                              <ChevronRight className="w-4 h-4 text-teal-500" />
                             )}
-                            <span className="w-1 h-4 bg-columbia-500 rounded"></span>
+                            <span className="w-1 h-4 bg-teal-500 rounded"></span>
                             Sources Used ({msg.sources.length})
                           </button>
                           {msg.weakMatches && (
@@ -988,17 +994,17 @@ export default function Home() {
                                 >
                                   <div className="flex items-start justify-between mb-2">
                                     <div className="flex items-center gap-2 flex-1">
-                                      <FileText className="w-3.5 h-3.5 text-columbia-600 flex-shrink-0" />
+                                      <FileText className="w-3.5 h-3.5 text-teal-600 flex-shrink-0" />
                                       <span className="font-semibold text-slate-800 text-xs">
                                         {source.filename}
                                       </span>
                                     </div>
-                                    <span className="text-xs font-bold text-columbia-600 bg-columbia-100 px-2 py-0.5 rounded-full">
+                                    <span className="text-xs font-bold text-teal-600 bg-teal-100 px-2 py-0.5 rounded-full">
                                       {Math.round(source.score * 100)}%
                                     </span>
                                   </div>
                                   {source.text && (
-                                    <p className="text-xs text-slate-600 leading-relaxed italic border-l-2 border-columbia-300 pl-3 py-1 bg-white/50 rounded">
+                                    <p className="text-xs text-slate-600 leading-relaxed italic border-l-2 border-teal-300 pl-3 py-1 bg-white/50 rounded">
                                       &ldquo;{source.text.length > 200 ? source.text.substring(0, 200) + '...' : source.text}&rdquo;
                                     </p>
                                   )}
@@ -1028,8 +1034,8 @@ export default function Home() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-slate-200 bg-white p-4">
-            <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-3">
+          <div className="border-t border-stone-200 bg-[#f7f5ef] p-4">
+            <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-2 rounded-2xl border border-stone-200 bg-white p-2 shadow-sm">
               <input
                 type="text"
                 value={input}
@@ -1043,13 +1049,13 @@ export default function Home() {
                         ? 'No documents ticked: tick one in the sidebar to search it...'
                         : `Ask about ${searchScope}...`
                 }
-                className="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-columbia-500 focus:border-transparent transition-shadow"
+                className="min-w-0 flex-1 px-3 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-shadow"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading || !documentsLoaded}
-                className="px-4 py-3 bg-columbia-600 text-white rounded-xl hover:bg-columbia-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 title={documentsLoaded ? 'Send message' : 'Waiting for your documents to load'}
               >
                 <Send className="w-5 h-5" />
