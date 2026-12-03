@@ -660,10 +660,10 @@ export default function Home() {
   };
 
   const suggestedQuestions = [
-    'What are the key concepts in my uploaded materials?',
-    'Summarize the main points from my documents',
-    'Help me understand the frameworks discussed',
-    'What are the practical applications mentioned?',
+    'Which property types and regions led fundraising in Class 18?',
+    'Compare core, core plus, value-add, and opportunistic strategies by risk and return.',
+    'What do the Graybar syndications and the Empire State Building illustrate about syndication?',
+    'Walk me through who gets paid first in the capital structure examples from class.',
   ];
 
   const searchScope = scopeLabel(selectedDocIds, documents.map((d) => d.id), documentsLoaded);
@@ -921,11 +921,10 @@ export default function Home() {
               <div className="max-w-2xl mx-auto text-center py-8 sm:py-12">
                 <Sparkles className="w-12 h-12 mx-auto mb-4 text-columbia-500" />
                 <h2 className="text-2xl font-semibold text-slate-800 mb-2">
-                  Welcome to MBA Copilot
+                  Real Estate Finance Copilot
                 </h2>
                 <p className="text-slate-600 mb-8">
-                  Upload your course materials and ask questions. I&apos;ll help you understand
-                  concepts, summarize readings, and prepare for discussions.
+                  Ask a question about your uploaded lecture slides or choose a prompt to get started.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {suggestedQuestions.map((q, i) => (
